@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Entrepreneur Experience</title>
+<style>
+/* ---------------- COLORS ---------------- */
+:root {
+  --primary-black: #000;
+  --secondary-white: #fff;
+  --accent-gold: #d4af37; /* deep gold */
+}
+
+/* ---------------- BASE ---------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #0f0f0f, #1a1a1a, #000000, #2c2c2c);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  color: var(--secondary-white);
+  line-height: 1.6;
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1, h2, h3 { margin-bottom: 1rem; }
+a { text-decoration: none; }
+
+/* ---------------- BUTTON ---------------- */
+.btn {
+  background-color: var(--accent-gold);
+  color: var(--primary-black);
+  font-weight: 600;
+  padding: 0.9rem 1.8rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  transition: 0.3s ease;
+}
+.btn:hover {
+  background-color: var(--primary-black);
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+}
+
+/* ---------------- SECTIONS ---------------- */
+section {
+  padding: 5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.section-dark {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: var(--secondary-white);
+}
+.container {
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+/* ---------------- VIDEO PLACEHOLDER ---------------- */
+.video-placeholder {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--secondary-white);
+  height: 350px;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  animation: fadeInUp 1.3s ease forwards;
+  opacity: 0;
+  backdrop-filter: blur(3px);
+}
+
+/* ---------------- COUPON SECTION ---------------- */
+.coupon-section {
+  border: 2px dashed var(--accent-gold);
+  padding: 2rem;
+  border-radius: 1rem;
+  margin-top: 2rem;
+  animation: fadeIn 1.2s ease forwards;
+  opacity: 0;
+  background: rgba(0,0,0,0.7);
+}
+
+/* --- Embedded CouponTools Directory --- */
+.coupon-iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+  border-radius: 1rem;
+}
+
+/* ---------------- RESTAURANTS ---------------- */
+.restaurant-card {
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.05);
+  transition: transform 0.3s ease;
+}
+.restaurant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  padding: 3rem 2rem;
+  background-color: #000;
+  color: var(--secondary-white);
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width:768px){
+  .video-placeholder { height: 250px; font-size: 1rem; }
+  .coupon-iframe { height: 400px; }
+}
+@media(max-width:480px){
+  section { padding: 3rem 1rem; }
+  .btn { padding: 0.6rem 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="section-dark">
+  <div class="container">
+    <h1 style="font-size:3rem;">Urban Entrepreneur Experience</h1>
+    <p style="margin-bottom:1.5rem;">Empowering local businesses and bringing communities together.</p>
+    <div class="video-placeholder" id="video-1">Video 1 – Business Minds Working</div>
+    <a href="#coupon-section" class="btn">Claim Your Coupon</a>
+  </div>
+</section>
+
+<!-- COUPON SECTION -->
+<section id="coupon-section">
+  <div class="container">
+    <h2 style="font-size:2.5rem;">Exclusive QSR Coupons</h2>
+    <div class="coupon-section">
+      <!-- ✅ Replace iframe src with your CouponTools directory URL or SSO API URL -->
+      <iframe 
+        class="coupon-iframe"
+        src="https://www.coupontools.com/directory/your-directory-url-here"
+        title="CouponTools Directory">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- AVATAR STORY VIDEOS -->
+<section class="section-dark">
+  <div class="container">
+    <h2 style="font-size:2.5rem;">Our Story Through Avatars</h2>
+    <div class="video-placeholder" id="video-2">Video 2 – AI Anthem</div>
+    <div class="video-placeholder" id="video-3">Video 3 – Urban Uplift</div>
+    <div class="video-placeholder" id="video-4">Video 4 – Protect the Dream</div>
+    <div class="video-placeholder" id="video-5">Video 5 – Vibe Code Youth Duo</div>
+  </div>
+</section>
+
+<!-- RESTAURANT OFFERS -->
+<section>
+  <div class="container">
+    <h2 style="font-size:2.5rem;">Featured Restaurants & Offers</h2>
+    <div class="restaurant-card">
+      <h3>Restaurant Name 1</h3>
+      <p>Exclusive deal: 20% off all combos this week!</p>
+      <a href="#coupon-section" class="btn">Claim Coupon</a>
+    </div>
+    <div class="restaurant-card">
+      <h3>Restaurant Name 2</h3>
+      <p>Buy 1 Get 1 Free on weekends!</p>
+      <a href="#coupon-section" class="btn">Claim Coupon</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 Urban Entrepreneur Experience</p>
+</footer>
+
+</body>
+</html>
